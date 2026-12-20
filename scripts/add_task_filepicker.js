@@ -7,7 +7,7 @@ let currentTaskId = null;
 const MAX_FILE_LIMIT = 10;
 const MAX_ERROR_TIMEOUT = 3000;
 const MAX_FILENAME_CHARACTER = 10;
-const MAX_TOTAL_SIZE_MB = 5 * 1024 * 1024;
+const MAX_TOTAL_SIZE_MB = 1 * 1024 * 1024;
 const viewerStandardOptions = {
     zoomIn: true,
     zoomOut: true,
@@ -279,11 +279,13 @@ function render(boolShowTask = false) {
     imagesHTML += '</div>';
     gallery.innerHTML += imagesHTML;
     if (allImages.length > 5) { gallery.innerHTML += getAttachmentRemainderSpanHtml(allImages); }
-    if (currentViewer) { currentViewer.destroy(); }
-    const viewerContainer = document.getElementById('viewer-container');
-    currentViewer = new Viewer(viewerContainer, viewerOptionsCallback(allImages));
-    const images = viewerContainer.querySelectorAll('.filepicker-image');
-    images.forEach(image => addImageViewerClickListener(image));
+    if (currentViewer) { currentViewer.destroy(); currentViewer = null; }
+    if (allImages.length > 0) {
+        const viewerContainer = document.getElementById('viewer-container');
+        currentViewer = new Viewer(viewerContainer, viewerOptionsCallback(allImages));
+        const images = viewerContainer.querySelectorAll('.filepicker-image');
+        images.forEach(image => addImageViewerClickListener(image));
+    }
 }
 
 /**

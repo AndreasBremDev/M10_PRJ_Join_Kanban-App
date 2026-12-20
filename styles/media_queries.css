@@ -191,3 +191,13 @@
     display: flex;
   }
 }
+
+@media (min-height: 1024px) {
+  .wrapper {
+    min-height: 100dvh;
+  }
+
+  .inner-wrapper {
+    margin-block: auto;
+  }
+}

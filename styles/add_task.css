@@ -620,7 +620,7 @@ select:focus {
     .filepicker-image:hover,
     .filepicker-image:focus-visible {
         outline: 2px solid var(--primary-hover);
-        outline-offset: 1px;
+        outline-offset: -3px;
         scale: 1.05;
         z-index: 1099;
         cursor: pointer;

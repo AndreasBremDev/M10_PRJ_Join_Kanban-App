@@ -52,7 +52,7 @@ body {
     max-width: 1920px;
     display: flex;
     flex-direction: column;
-    height: 100vh;
+    width: 100%;
 }
 
 /*----------End Region----------*/
@@ -62,14 +62,12 @@ header {
     padding: 0 77px 0;
     display: flex;
     justify-content: space-between;
-    width: 100vw;
-    max-width: 1920px;
 }
 
 .logo {
     width: 100px;
     height: 122px;
-    margin-top: 80px;
+    margin-top: 35px;
 }
 
 .animated_logo {
@@ -129,7 +127,7 @@ header {
 }
 
 .logo-overlay.animate-out img {
-    top: 80px;
+    top: 35px;
     left: 77px;
     transform: translate(0, 0);
     width: 100px;
@@ -238,6 +236,11 @@ header {
     padding-bottom: 35px;
 }
 
+.login-register,
+.register-login {
+    margin-top: 35px;
+}
+
 .login_h2 {
     margin: 40px auto 24px;
     font-size: 61px;
@@ -320,7 +323,7 @@ footer {
     display: flex;
     justify-content: center;
     gap: 35px;
-    padding: 16px;
+    padding: 16px 0;
 }
 
 footer a {
@@ -505,7 +508,7 @@ footer a:hover {
     .logo {
         width: 64px;
         height: 78px;
-        margin-top: 37px;
+        /* margin-top: 37px; */
     }
 
     .logo-overlay {
@@ -711,14 +714,6 @@ footer a:hover {
     }
 }
 
-@media (max-height: 850px) {
-
-    .login-register,
-    .register-login {
-        margin: 50px 0 0 0;
-    }
-
-}
 
 #rotateInfoOverlay {
     position: fixed;
