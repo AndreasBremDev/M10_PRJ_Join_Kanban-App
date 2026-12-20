@@ -2,21 +2,14 @@ body {
   font-family: 'Inter', sans-serif;
 }
 
-.page-container {
-    max-width: 1920px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 0 32px;
-}
-
-
 .main_summary {
   position: fixed;
   top: 0px;
-  left: 328px;
+  left: calc(232px + 40px);
   right: 0;
   bottom: 0;
-  max-width: calc(1920px - 328px);
+  max-width: calc(1920px - 232px - 40px);
+  overflow-y: auto;
 }
 
 .container_information {
@@ -34,7 +27,7 @@ body {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  margin-top: 206px;
+  margin-top: calc(96px + 60px);
   margin-bottom: 60px;
   height: 73px;
   width: 625px;
@@ -56,7 +49,7 @@ body {
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  gap: 60px;
+  gap: clamp(20px, 3vw, 60px);
 }
 
 
@@ -77,7 +70,7 @@ body {
   display: flex;
   flex-direction: column;
   top: 335px;
-  width: 560px;
+  max-width: 560px;
 }
 
 .to_to_container {
@@ -121,19 +114,19 @@ body {
 
 .urgent_container {
   height: 168px;
+  width: 100%;
+  box-sizing: border-box;
   background-color: white;
   border-radius: 30px;
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
-  flex-direction: row;
-  gap: 25px;
+  justify-content: space-between;
   cursor: pointer;
   transition: all 80ms ease-out;
   box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.05);
-  margin-top: 30px;
-  margin-bottom: 30px;
+  margin-block: 30px;
   transform-origin: left top;
+  padding-inline: 16px;
 }
 
 .urgent {
@@ -237,6 +230,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  margin-bottom: 20px;
 }
 
 .tasks_in_board,
@@ -374,15 +368,16 @@ body {
   .main_summary {
     position: relative;
     left: 0;
-    top: 0;
-    padding-left: 328px;
+    top: 96px;
+    padding-left: calc(232px + 40px);
     padding-right: 16px;
+    max-height: calc(100dvh - 96px);
   }
 
   .main_title {
     margin-bottom: 0;
     width: 80%;
-    margin-top: 156px;
+    margin-top: 60px;
   }
 
   .to_do_summary {
@@ -403,10 +398,8 @@ body {
   }
 
   .urgent_container {
-    width: 100%;
     height: clamp(110px, 15vw, 168px);
     flex-wrap: wrap;
-    justify-content: center;
     margin: 12px auto;
   }
 
@@ -444,10 +437,13 @@ body {
   }
 }
 
-@media (max-width: 834px) {
-  .main_summary {
-    padding: 0 0 0 250px;
+@media (max-width: 899px) {
+  .main_title {
+    width: 90%;
   }
+}
+
+@media (max-width: 882px) {
 
   .summary_content {
     flex-wrap: wrap;
@@ -472,21 +468,14 @@ body {
   }
 
   .urgent_container {
-    width: 100%;
     height: clamp(110px, 15vw, 168px);
     flex-wrap: wrap;
-    justify-content: center;
+
     margin: 16px auto;
   }
 
   .urgent_seperator_icon {
     height: 84px;
-  }
-
-  .board_informations {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
   }
 
   .tasks_in_board,
@@ -518,7 +507,6 @@ body {
     position: relative;
     top: 60px;
     height: calc(100vh - 160px);
-    overflow-y: auto;
     padding: 0 16px;
   }
 
@@ -641,11 +629,9 @@ body {
 
   .urgent_container {
     flex-wrap: wrap;
-    justify-content: center;
     align-items: center;
-    width: 100%;
-    gap: 8px;
     height: 110px;
+    padding-inline: 0px;
   }
 
   .urgent {
@@ -667,36 +653,32 @@ body {
   }
 
   .urgend_calender {
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 16px;
   }
 
   .urgend_calender_txt {
-    font-size: 13px;
+    font-size: 14px;
   }
-
 
   .board_informations {
     align-items: center;
     gap: 5px;
-    margin-bottom: 20px;
   }
 
   .tasks_in_progress,
   .tasks_in_board,
   .awaiting_feedback {
-    width: 116px;
+    width: clamp(86px, 26vw, 116px);
     height: 116px;
   }
-}
 
-@media (max-height: 850px) {
-  .main_summary{
-    overflow-y: auto;
-    margin-bottom: 16px;
+  #todo-description,
+  #done-description,
+  #urgent-description,
+  #board-description,
+  #progress-description,
+  #feedback-description {
+    font-size: 16px;
   }
 
-  .summary_content{
-    margin-bottom: 16px;
-  }
 }
